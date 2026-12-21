@@ -3,7 +3,12 @@ import sqlite3
 from telegram import Update
 from telegram.ext import Application, CommandHandler, ContextTypes
 
-TOKEN = "ВСТАВЬ_СЮДА_ТОКЕН_БОТА"
+import os
+
+TOKEN = os.getenv("BOT_TOKEN")
+
+if not TOKEN:
+    raise RuntimeError("9091125182:AAHKnochRoz3uDyjgRCRodOxp4cUYkWM5N8" ) 
 
 db = sqlite3.connect("millionaire.db")
 db.execute("""
